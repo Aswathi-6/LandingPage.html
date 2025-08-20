@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>One Page Site</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #007BFF, #00C6FF);
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            transition: background 0.3s;
+        }
+
+        .navbar.scrolled {
+            background: #003366;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .nav-item {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-item::after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff55, #007BFF55);
+            transition: transform 0.3s ease-out;
+            z-index: -1;
+        }
+
+        .nav-item:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .nav-item:hover {
+            color: #ffeb3b;
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 20px;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        #home {
+            background-color: #e3f2fd;
+        }
+
+        #about {
+            background-color: #fff3e0;
+        }
+
+        #services {
+            background-color: #e8f5e9;
+        }
+
+        #contact {
+            background-color: #fce4ec;
+        }
+
+        h1 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Menu -->
+    <nav class="navbar" id="navbar">
+        <ul class="nav-menu">
+            <li><a href="#home" class="nav-item">Home</a></li>
+            <li><a href="#about" class="nav-item">About</a></li>
+            <li><a href="#services" class="nav-item">Services</a></li>
+            <li><a href="#contact" class="nav-item">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sections -->
+    <section id="home">
+        <h1>Welcome to Our Site</h1>
+        <p>This is the home section. Scroll or use the nav menu to explore other sections.</p>
+    </section>
+
+    <section id="about">
+        <h1>About Us</h1>
+        <p>We are a team of passionate developers building clean and interactive websites.</p>
+    </section>
+
+    <section id="services">
+        <h1>Our Services</h1>
+        <p>We offer web design, development, UI/UX, and deployment services for businesses.</p>
+    </section>
+
+    <section id="contact">
+        <h1>Contact Us</h1>
+        <p>Email: info@example.com | Phone: +91 98765 43210</p>
+    </section>
+
+    <!-- JavaScript -->
+    <script>
+        window.addEventListener('scroll', function () {
+            const navbar = document.getElementById('navbar');
+            navbar.classList.toggle('scrolled', window.scrollY > 50);
+        });
+    </script>
+</body>
+
+</html>
